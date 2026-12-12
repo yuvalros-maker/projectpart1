@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MFKDT | פרטים אישיים והשלמת הזמנה</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">דילוג לתוכן הראשי</a>
+
+  <header class="site-header">
+    <div class="header-bar">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="פתיחת התפריט">
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+
+      <a class="logo" href="index.html" aria-label="MFKDT – הקולקציה של המפקדת, מעבר לעמוד הבית">MFKDT</a>
+
+      <a class="cart-link" href="cart.html" aria-label="עגלת קניות">
+        <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M3 4h2.2l2.3 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.6 8H6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="9.5" cy="19.5" r="1.4" fill="currentColor"/>
+          <circle cx="17" cy="19.5" r="1.4" fill="currentColor"/>
+        </svg>
+        <span class="cart-count is-empty">0</span>
+      </a>
+    </div>
+
+    <nav id="site-menu" class="site-menu" aria-label="ניווט ראשי">
+      <ul>
+        <li><a href="index.html">עמוד הבית</a></li>
+        <li><a href="index.html#collection">הקולקציה</a></li>
+        <li><a href="cart.html">עגלת קניות</a></li>
+        <li><a href="checkout.html" aria-current="page">השלמת הזמנה</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="container page">
+    <div id="checkout-intro">
+      <h1 class="page-title">פרטים אישיים והשלמת הזמנה</h1>
+      <p class="page-subtitle">הזמנה לדוגמה ללא חיוב כספי</p>
+    </div>
+
+    <div id="checkout-status" class="status-message" role="status" aria-live="polite">טוען את ההזמנה...</div>
+
+    <!-- מוצג כשהעגלה ריקה -->
+    <section id="checkout-empty" class="empty-state" hidden>
+      <p>אין פריטים בעגלה, ולכן אי אפשר להשלים הזמנה.</p>
+      <a class="btn btn-primary" href="index.html#collection">לקולקציה</a>
+    </section>
+
+    <form id="checkout-form" class="checkout-layout" novalidate hidden>
+      <section class="checkout-fields" aria-labelledby="customer-title">
+        <h2 id="customer-title" class="section-heading">הפרטים שלך</h2>
+        <p class="form-hint">כל השדות חובה, חוץ מהערות.</p>
+
+        <div class="field">
+          <label for="fullName">שם מלא</label>
+          <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="50" required aria-describedby="fullName-error">
+          <p id="fullName-error" class="field-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="phone">טלפון נייד</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-1234567" dir="ltr" required aria-describedby="phone-error">
+          <p id="phone-error" class="field-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">דוא״ל</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" dir="ltr" required aria-describedby="email-error">
+          <p id="email-error" class="field-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="stage">שלב בקורס</label>
+          <select id="stage" name="stage" required aria-describedby="stage-error">
+            <option value="">בחירת שלב</option>
+            <option value="מכין">מכין</option>
+            <option value="בסיסי">בסיסי</option>
+            <option value="ראשוני">ראשוני</option>
+            <option value="מבואות">מבואות</option>
+            <option value="מסלולים">מסלולים</option>
+            <option value="מתקדם">מתקדם</option>
+          </select>
+          <p id="stage-error" class="field-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="notes">הערות להזמנה (רשות)</label>
+          <textarea id="notes" name="notes" rows="3" aria-describedby="notes-error notes-counter"></textarea>
+          <p id="notes-error" class="field-error"></p>
+          <p id="notes-counter" class="char-counter" dir="ltr">0 / 200</p>
+        </div>
+      </section>
+
+      <aside class="order-summary" aria-labelledby="summary-title">
+        <h2 id="summary-title" class="section-heading">סיכום ההזמנה</h2>
+        <ul id="summary-list" class="summary-list"></ul>
+        <p class="summary-row summary-total">
+          <span>סה״כ</span>
+          <strong id="summary-total"></strong>
+        </p>
+        <p class="back-link"><a href="cart.html">חזרה לעגלה</a></p>
+      </aside>
+
+      <div class="checkout-actions">
+        <div id="form-status" class="form-status" role="alert"></div>
+        <button id="submit-order" type="submit" class="btn btn-primary btn-block">שליחת הזמנה לדוגמה</button>
+        <p class="no-charge-note">לא מתבצע חיוב כספי. ההזמנה נשמרת לצורך הדגמה בלבד.</p>
+      </div>
+    </form>
+
+    <!-- אישור ההזמנה. מוצג במקום הטופס אחרי שמירה מוצלחת -->
+    <section id="order-confirmation" class="confirmation" aria-labelledby="confirmation-title" hidden>
+      <div class="confirmation-icon" aria-hidden="true">✓</div>
+      <h2 id="confirmation-title" class="confirmation-title" tabindex="-1">ההזמנה התקבלה!</h2>
+      <p class="order-number">מספר הזמנה: <strong id="order-number" dir="ltr"></strong></p>
+      <ul id="confirmation-list" class="summary-list"></ul>
+      <p class="summary-row summary-total">
+        <span>סה״כ</span>
+        <strong id="confirmation-total"></strong>
+      </p>
+      <p class="no-charge-note">לא בוצע חיוב כספי ולא יישלח משלוח. האישור מוצג באתר בלבד ולא נשלח בדוא״ל.</p>
+      <a class="btn btn-primary" href="index.html#collection">חזרה לקולקציה</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-logo">MFKDT</p>
+      <p>הקולקציה של המפקדת · הזמנה לדוגמה, ללא חיוב כספי</p>
+      <nav aria-label="קישורים בתחתית העמוד">
+        <ul class="footer-links">
+          <li><a href="index.html#collection">הקולקציה</a></li>
+          <li><a href="cart.html">עגלת קניות</a></li>
+          <li><a href="checkout.html">השלמת הזמנה</a></li>
+        </ul>
+      </nav>
+      <p class="copyright"><small>© <span class="current-year">2026</span> MFKDT</small></p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/cart-store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

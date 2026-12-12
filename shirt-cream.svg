@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img">
+  <defs>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.16"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="200" cy="362" rx="120" ry="10" fill="#000" opacity="0.08"/>
+  <path d="M155,60 C175,90 225,90 245,60 L302,80 L356,150 L318,184 L293,163 L297,346 Q200,354 103,346 L107,163 L82,184 L44,150 L98,80 Z" fill="#efe5cf" stroke="#b8ab8c" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M155,60 C175,90 225,90 245,60 L302,80 L356,150 L318,184 L293,163 L297,346 Q200,354 103,346 L107,163 L82,184 L44,150 L98,80 Z" fill="url(#shade)"/>
+  <path d="M155,60 C175,90 225,90 245,60" fill="none" stroke="#b8ab8c" stroke-width="9" stroke-linecap="round" opacity="0.55"/>
+  <path d="M107,163 L112,200 M293,163 L288,200" stroke="#b8ab8c" stroke-width="2" opacity="0.35" fill="none"/>
+  <path d="M150,300 Q170,312 165,335 M255,290 Q240,310 248,338" stroke="#b8ab8c" stroke-width="2" opacity="0.18" fill="none"/>
+  <text x="200" y="150" text-anchor="middle" font-family="'Frank Ruhl Libre', Georgia, serif" font-weight="900" font-size="26" letter-spacing="2" fill="#2b2b2b">MFKDT</text>
+</svg>

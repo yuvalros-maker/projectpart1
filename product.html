@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MFKDT | פרטי חולצה</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">דילוג לתוכן הראשי</a>
+
+  <header class="site-header">
+    <div class="header-bar">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="פתיחת התפריט">
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+
+      <a class="logo" href="index.html" aria-label="MFKDT – הקולקציה של המפקדת, מעבר לעמוד הבית">MFKDT</a>
+
+      <a class="cart-link" href="cart.html" aria-label="עגלת קניות">
+        <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M3 4h2.2l2.3 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.6 8H6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="9.5" cy="19.5" r="1.4" fill="currentColor"/>
+          <circle cx="17" cy="19.5" r="1.4" fill="currentColor"/>
+        </svg>
+        <span class="cart-count is-empty">0</span>
+      </a>
+    </div>
+
+    <nav id="site-menu" class="site-menu" aria-label="ניווט ראשי">
+      <ul>
+        <li><a href="index.html">עמוד הבית</a></li>
+        <li><a href="index.html#collection">הקולקציה</a></li>
+        <li><a href="cart.html">עגלת קניות</a></li>
+        <li><a href="checkout.html">השלמת הזמנה</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="container page">
+    <p class="back-link"><a href="index.html#collection">חזרה לקולקציה</a></p>
+
+    <div id="product-status" class="status-message" role="status" aria-live="polite">טוען את פרטי החולצה...</div>
+
+    <!-- מוסתר עד שפרטי החולצה נטענים -->
+    <section id="product-view" class="product-layout" aria-labelledby="product-name" hidden>
+      <figure class="product-image">
+        <img id="product-image" src="images/placeholder.svg" alt="" width="400" height="400">
+      </figure>
+
+      <div class="product-info">
+        <h1 id="product-name" class="product-name">פרטי חולצה</h1>
+        <p id="product-price" class="product-price"></p>
+        <p id="product-description" class="product-description"></p>
+
+        <form id="add-to-cart-form" class="add-to-cart-form" novalidate>
+          <fieldset id="size-options" class="size-options field" aria-describedby="size-error">
+            <legend>בחירת מידה</legend>
+            <div id="size-list" class="size-list"></div>
+            <p id="size-error" class="field-error"></p>
+          </fieldset>
+
+          <div class="field">
+            <label for="quantity">כמות</label>
+            <div class="qty-stepper">
+              <button type="button" class="qty-btn" data-step="1" aria-label="הוספת יחידה">+</button>
+              <input id="quantity" name="quantity" type="number" inputmode="numeric" min="1" max="1" step="1" value="1" aria-describedby="quantity-error stock-note">
+              <button type="button" class="qty-btn" data-step="-1" aria-label="הפחתת יחידה">−</button>
+            </div>
+            <p id="quantity-error" class="field-error"></p>
+            <p id="stock-note" class="stock-note"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">הוספה לעגלה</button>
+          <div id="add-feedback" class="feedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-logo">MFKDT</p>
+      <p>הקולקציה של המפקדת · הזמנה לדוגמה, ללא חיוב כספי</p>
+      <nav aria-label="קישורים בתחתית העמוד">
+        <ul class="footer-links">
+          <li><a href="index.html#collection">הקולקציה</a></li>
+          <li><a href="cart.html">עגלת קניות</a></li>
+          <li><a href="checkout.html">השלמת הזמנה</a></li>
+        </ul>
+      </nav>
+      <p class="copyright"><small>© <span class="current-year">2026</span> MFKDT</small></p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/cart-store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>
